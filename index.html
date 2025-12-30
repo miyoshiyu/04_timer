@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>タイマー</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">Focus Timer</p>
+        <h1>静かに、正確に。</h1>
+        <p class="sub">
+          目標時間をセットして、集中のリズムを整えましょう。
+        </p>
+      </header>
+
+      <section class="timer">
+        <div class="dial" aria-live="polite">
+          <div class="dial-ring"></div>
+          <div class="dial-content">
+            <span class="time" id="timeDisplay">25:00</span>
+            <span class="status" id="status">ready</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="inputs">
+            <label>
+              分
+              <input type="number" id="minutes" min="0" max="180" value="25" />
+            </label>
+            <label>
+              秒
+              <input type="number" id="seconds" min="0" max="59" value="0" />
+            </label>
+          </div>
+
+          <div class="buttons">
+            <button class="primary" id="startPause">スタート</button>
+            <button class="ghost" id="lap">ラップ</button>
+            <button class="ghost" id="reset">リセット</button>
+          </div>
+        </div>
+
+        <div class="presets" aria-label="プリセット">
+          <button data-min="5" data-sec="0">5分</button>
+          <button data-min="15" data-sec="0">15分</button>
+          <button data-min="25" data-sec="0">25分</button>
+          <button data-min="45" data-sec="0">45分</button>
+        </div>
+
+        <div class="laps" aria-live="polite">
+          <h2>ラップ</h2>
+          <ol id="lapList"></ol>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
